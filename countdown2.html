@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown Timer</title>
+</head>
+<body>
+  <label for="minutes">Enter Minutes:</label>
+  <input type="number" id="minutes" value="1" min="1">
+  <button onclick="starttimer()">Start</button>
+  <button onclick="stopwatch()">Stop</button>
+  <h2 id="display">Time Left: 00:00</h2>
+
+  <script>
+    let timer;
+    let timeLeft;
+    let isPaused = false; // pause flag
+
+    function starttimer() {
+
+
+      // Agar paused nahi hai toh input se nayi value lo
+      if (!isPaused) {
+        let minutes = document.getElementById("minutes").value;
+        timeLeft = minutes * 60;
+      }
+
+      timer = setInterval(function () {
+        let min = Math.floor(timeLeft / 60);
+        let sec = timeLeft % 60;
+
+        if (sec < 10) sec = "0" + sec;
+        if (min < 10) min = "0" + min;
+
+        document.getElementById("display").textContent = "Time Left: " + min + ":" + sec;
+        timeLeft--;
+
+        if (timeLeft < 0) {
+          clearInterval(timer);
+          document.getElementById("display").textContent = "⏰ Time's up!";
+          isPaused = false; // reset pause flag
+        }
+      }, 1000);
+
+      isPaused = false; // ab pause mode se nikal gaya
+    }
+
+    function stopwatch() {
+      clearInterval(timer);
+      document.getElementById("display").textContent ="StopWatch : 00:"+timeLeft;
+      isPaused = true; // ab resume ho sakega
+
+    }
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <label for="time">enter time</label>
+    <input type="number" id="time" min="1" value="10" placeholder="enter the timer">
+    <button onclick="startcountdown()">start</button>
+    <button onclick="stopwatch()">Stop watch</button>
+    <h2 id="display">Time left: 10s</h2>
+    
+    
+    <script>
+        let countdown;
+
+        function startcountdown(){
+            clearInterval(countdown);
+            let timeLeft=document.getElementById("time").value;
+                countdown=setInterval(function(){
+                    timeLeft--;
+                    if (timeLeft >=0) {
+                        document.getElementById("display").textContent = "Time left: " + timeLeft + "s";
+                    }
+                    else{
+                        clearInterval(countdown);
+                        document.getElementById("display").textContent="time over";
+                    }
+
+                
+                },1000);
+            }
+            function stopwatch(){
+                clearInterval(countdown);
+                document.getElementById("display").textContent = "⏸️ Timer stopped at " + timeLeft + "s";
+                
+            }
+            
+    </script>
+</body>
+</html>
